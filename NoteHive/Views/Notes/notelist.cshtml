@@ -1,0 +1,44 @@
+﻿@model IEnumerable<NoteHive.Models.Note>
+
+@{
+    ViewData["Title"] = "All Notes";
+}
+
+<h2>All Notes</h2>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Add New Note</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>File</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var note in Model)
+        {
+            <tr>
+                <td>@note.Title</td>
+                <td>@note.Description</td>
+                <td>@note.Price.ToString("C")</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(note.FilePath))
+                    {
+                        <a class="btn btn-sm btn-success" asp-action="Download" asp-route-id="@note.Id">
+                            Download PDF
+                        </a>
+                    }
+                    else
+                    {
+                        <span>No file</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
